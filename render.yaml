@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ipee-modelador-mcp
+    runtime: node
+    plan: free
+    buildCommand: node --version
+    startCommand: node --max-old-space-size=300 servidor.mjs --http
+    healthCheckPath: /saude
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

@@ -1,0 +1,11 @@
+{
+  "name": "ipee-modelador-mcp",
+  "version": "1.0.0",
+  "description": "Servidor MCP do iPee Modelador: crie modelos 3D para jogos conversando com qualquer assistente compatível com MCP",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "ipee-modelador-mcp": "servidor.mjs" },
+  "files": ["servidor.mjs", "recursos", "CREDITOS.md"],
+  "scripts": { "start": "node servidor.mjs --http" },
+  "engines": { "node": ">=20" }
+}
