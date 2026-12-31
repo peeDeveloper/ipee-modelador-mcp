@@ -11,6 +11,9 @@
 | earcut | [mapbox/earcut](https://github.com/mapbox/earcut) | ISC |
 | three-mesh-bvh, three-bvh-csg | [gkjohnson](https://github.com/gkjohnson) | MIT |
 | meshoptimizer | [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | MIT |
+| xatlas, por [watlas](https://github.com/toji/watlas) | [jpcy/xatlas](https://github.com/jpcy/xatlas) | MIT |
+| Manifold | [elalish/manifold](https://github.com/elalish/manifold) | Apache-2.0 |
+| Blender (serviço de acabamento) | [blender.org](https://www.blender.org) | GPL-3.0 |
 | jpeg-js | [jpeg-js/jpeg-js](https://github.com/jpeg-js/jpeg-js) | BSD-3-Clause |
 
 Os demais modelos, texturas geradas e o código são do iPee Modelador, sob licença MIT.

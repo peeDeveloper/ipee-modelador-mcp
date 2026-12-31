@@ -11,3 +11,21 @@ services:
         value: "22"
       - key: MALLOC_ARENA_MAX
         value: "2"
+      - key: BLENDER_URL
+        fromService:
+          type: web
+          name: ipee-modelador-blender
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: ipee-modelador-blender
+    runtime: docker
+    rootDir: blender
+    plan: free
+    healthCheckPath: /saude
+    envVars: # limites do plano gratuito
+      - key: LADO_MAX
+        value: "1024"
+      - key: IPEE_FIOS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

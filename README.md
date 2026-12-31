@@ -61,14 +61,27 @@ Requer [Node.js 20+](https://nodejs.org) e [Git](https://git-scm.com). Não prec
 | `criar_personagem`, `criar_animal`, `criar_planta`, `criar_mapa`, `criar_construcao`, `criar_veiculo`, `criar_arma`, `criar_pedra` | Modelos prontos e ajustáveis |
 | `modelar` | Peça livre: formas, cortes, torneado, extrusão, massa orgânica e malha por vértices |
 | `alterar`, `pintar`, `duplicar`, `remover` | Edição dos objetos |
+| `acabamento` | Assa na malha leve a cor, o relevo e as sombras da versão ultra, com o Blender ou o motor rápido |
 | `ver_modelo` | Imagem de um ou mais ângulos |
 | `verificar` | Triângulos, materiais, malha e escala conforme o jogo, com conserto automático |
 | `exportar` | GLB, OBJ, STL ou projeto do aplicativo |
+
+## Blender
+
+`acabamento` melhora um modelo pronto sem aumentar os triângulos: o detalhe da versão ultra vai para as texturas (cor, relevo, rugosidade, metal e sombra). O Blender também arredonda as quinas e gasta as bordas.
+
+- **Na nuvem:** funciona sem instalar nada. O serviço em [`blender/`](blender) roda o Blender 5.3 no plano gratuito do Render, com texturas de 1024 px; cada modelo leva de 4 a 8 minutos, um por vez.
+- **No computador:** com o Blender 5 instalado, o servidor local o encontra sozinho e termina em menos de um minuto. Se ele estiver em outra pasta, informe o caminho na variável `BLENDER`.
+- **Motor rápido:** `"motor": "rapido"` dispensa o Blender. É também o que o aplicativo usa sem internet e a reserva quando o Blender não responde.
+
+A malha é desdobrada pelo [xatlas](https://github.com/jpcy/xatlas) e os cortes de `modelar` usam o [Manifold](https://github.com/elalish/manifold), que mantém os sólidos sempre fechados.
 
 ## Hospedar o seu
 
 [Publique no Render](https://render.com/deploy?repo=https://github.com/peeDeveloper/ipee-modelador-mcp) (há plano gratuito) ou em qualquer hospedagem com Node.js, usando `npm start`, e informe o endereço em **Outro servidor**, na mesma tela do aplicativo.
 
 No plano gratuito, o servidor dorme após cerca de 15 minutos sem uso, demora cerca de 1 minuto para acordar e perde os projetos em memória; baixe os arquivos logo depois de exportar. O aplicativo reenvia o projeto ao se reconectar. Projetos e links de download duram até 24 horas.
+
+O `render.yaml` cria dois serviços: o servidor MCP e o do Blender (`blender/Dockerfile`). Em outra hospedagem, informe o endereço do segundo na variável `BLENDER_URL`; `LADO_MAX` e `IPEE_FIOS` limitam o tamanho das texturas e os núcleos usados.
 
 Licença MIT. Origem dos recursos em [CREDITOS.md](CREDITOS.md).
